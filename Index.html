@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174a9b">
+<title>عابربانک ریاضی | فائزه مشرفی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--navy:#17366f;--blue:#1764c7;--blue2:#2d8be8;--sky:#dff3ff;--gold:#f7bd32;--green:#25a96d;--pink:#ed6eaa;--purple:#9465d8;--ink:#20345d}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(#9edcff 0%,#e9f8ff 57%,#c8efad 100%);overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1080px;margin:auto}
+header{text-align:center;margin:0 auto 15px}
+.title-ribbon{display:inline-block;position:relative;padding:9px 26px;background:linear-gradient(#ffe09a,#d99b42);border:5px solid #a86b25;border-radius:35px;box-shadow:0 6px 0 #87511e;color:#173b83;font-size:clamp(25px,5vw,42px);font-weight:900;text-shadow:1px 2px white}
+.title-ribbon:before{content:"🧮";margin-left:10px}
+.teacher{display:inline-block;background:#ffd2eb;border:3px dashed #df6da7;border-radius:28px;padding:5px 18px;margin:11px 0 0;font-weight:800;color:#77345d}
+.subtitle{font-weight:800;color:#4d3c26;margin:8px 0 0}
+.panel{background:#ffffffed;border:4px solid #fff;border-radius:26px;box-shadow:0 8px 0 #527dbb55,0 14px 30px #234d771c;padding:clamp(16px,3vw,27px)}
+.center{text-align:center}
+.welcome{max-width:700px;margin:22px auto}
+.hero{font-size:68px;line-height:1.3}
+h2{margin:5px 0 9px;font-size:clamp(22px,4vw,29px);color:#19458c}
+p{line-height:1.9}
+.welcome p{color:#61718c}
+.namebox{max-width:400px;margin:18px auto;text-align:right}
+.namebox label{font-weight:800;display:block;margin-bottom:7px}
+input{width:100%;padding:13px 15px;border:2px solid #c8d9f2;border-radius:14px;background:#f8fbff;outline:none}
+input:focus{border-color:#287ce0;box-shadow:0 0 0 4px #287ce022}
+.btn{padding:12px 22px;border-radius:14px;font-weight:900;box-shadow:0 4px 0 #163c7c35;transition:.12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #163c7c35}
+.primary{background:linear-gradient(#36a0f0,#1764c7);color:white}
+.green{background:linear-gradient(#4bd38d,#159b5d);color:white}
+.soft{background:#edf3ff;color:#31548c;box-shadow:none}
+.hidden{display:none!important}
+.hintline{font-size:13px;color:#71809a}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.chip{background:#e9f2ff;color:#23539a;border:1px solid #d3e4fc;padding:7px 13px;border-radius:30px;font-size:13px;font-weight:800}
+.progress{height:12px;background:#e5edf8;border-radius:20px;overflow:hidden;margin-bottom:18px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#36c98c,#2689ec);transition:width .3s}
+.layout{display:grid;grid-template-columns:minmax(265px,.88fr) minmax(0,1.25fr);gap:20px}
+.machine{background:linear-gradient(155deg,#2789e7,#12458f 70%);border:7px solid #17427f;border-radius:27px;padding:16px;color:white;box-shadow:inset 0 0 0 3px #ffffff35;position:relative;overflow:hidden}
+.machine:before{content:"";position:absolute;inset:9px;border:2px solid #ffffff22;border-radius:19px;pointer-events:none}
+.machine-inner{position:relative;z-index:1}
+.machine-head{text-align:center;font-size:20px;font-weight:900;text-shadow:0 2px #17427f}
+.machine-screen{background:linear-gradient(#dff8ff,#b9e6ff);border:7px solid #103d7c;border-radius:18px;padding:13px 9px;margin:16px auto 12px;text-align:center;color:#143b83;box-shadow:inset 0 0 0 3px #fff8,0 4px 0 #0d3470}
+.machine-screen small{font-weight:800}
+.target{font-size:clamp(48px,8vw,66px);font-weight:900;letter-spacing:5px;direction:ltr;line-height:1.2}
+.unit{font-weight:800;font-size:13px}
+.slot{height:13px;width:62%;margin:13px auto;background:#0a2e67;border-radius:20px;box-shadow:inset 0 3px 5px #0008}
+.bank-name{text-align:center;font-size:12px;color:#e3f1ff}
+.bank-name b{color:#ffe38c}
+.machine-tip{text-align:center;font-size:12px;line-height:1.9;color:#e5f4ff;margin:12px 3px}
+.machine-stats{display:flex;gap:7px;margin-top:12px}
+.mstat{flex:1;text-align:center;background:#ffffff17;border:1px solid #ffffff35;border-radius:12px;padding:7px 3px}
+.mstat b{display:block;font-size:19px}.mstat small{font-size:10px;color:#e5f2ff}
+.play h3{font-size:21px;margin:0 0 4px;color:#214a8e}
+.instructions{font-size:13px;color:#657590;line-height:1.8;margin:0 0 13px}
+.coin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.coin-choice{background:#f4f8ff;border:2px solid #dce8f8;border-radius:16px;padding:9px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;transition:.15s}
+.coin-choice:hover{transform:translateY(-3px);border-color:#75a8ed;background:#edf5ff}
+.coin{width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px double #ffffffb8;box-shadow:inset 0 0 0 2px #8a642b40,0 4px 7px #263c602e;font-weight:900;color:#65410d;text-shadow:0 1px #fff9}
+.coin.gold{background:radial-gradient(circle at 35% 28%,#fff2a5,#efad17 67%,#bd7809)}
+.coin.silver{background:radial-gradient(circle at 35% 28%,#fff,#b7c4d7 65%,#73859e);color:#38475e}
+.coin.copper{background:radial-gradient(circle at 35% 28%,#ffe0bd,#d98245 68%,#98502c);color:#63371e}
+.coin b{font-size:20px;line-height:1.05}.coin small{font-size:10px}
+.coin-choice strong{font-size:13px}
+.coin-choice span.note{font-size:10px;color:#8090a8}
+.tray-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 8px;font-weight:900}
+.trays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tray{background:#f4f8ff;border:2px dashed #b9cde9;border-radius:15px;min-height:110px;padding:8px 5px;text-align:center}
+.tray-label{font-size:12px;font-weight:900;color:#4d6284}
+.tray-coins{min-height:44px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:2px;padding:4px 0}
+.mini-coin{width:25px;height:25px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;border:2px solid #fff9;box-shadow:0 1px 3px #0002}
+.mini-coin.gold{background:#efb52e;color:#6d4600}.mini-coin.silver{background:#b9c6d8;color:#34435b}.mini-coin.copper{background:#d98c58;color:#5d3019}
+.tray-count{font-size:13px;font-weight:900;color:#294c85}
+.tray-controls{display:flex;justify-content:center;gap:6px;margin-top:5px}
+.tiny{width:28px;height:26px;border-radius:8px;background:#e0ebfc;color:#28569b;font-weight:900}
+.tiny.minus{background:#ffe5e9;color:#b23b52}
+.total{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff5d8;border:2px solid #ffdf86;border-radius:14px;padding:10px 13px;margin-top:12px;font-weight:900}
+.total strong{font-size:23px;color:#93600a;direction:ltr}
+.actions{display:flex;gap:9px;margin-top:13px}
+.actions button{flex:1}
+.feedback{display:none;margin-top:12px;padding:11px 13px;border-radius:13px;font-size:13px;font-weight:800;line-height:1.9}
+.feedback.good{display:block;background:#e4f8ed;color:#11764c;border:1px solid #b7e9ce}
+.feedback.bad{display:block;background:#fff0f0;color:#a72f40;border:1px solid #ffd0d4}
+.result{max-width:760px;margin:22px auto}
+.trophy{font-size:75px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.result-stat{background:#eff5ff;border-radius:14px;padding:12px}
+.result-stat b{display:block;font-size:25px;color:#24539b}
+.result-stat span{font-size:12px;color:#70809a}
+table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13px}
+th,td{padding:9px 5px;border-bottom:1px solid #e3ebf7;text-align:center}
+th{background:#edf4ff;color:#294e8b}
+footer{text-align:center;color:#557247;font-size:12px;margin:17px 0}
+@media(max-width:720px){body{padding:9px}.layout{grid-template-columns:1fr}.machine{max-width:none}.panel{padding:14px}.coin{width:60px;height:60px}.coin-choice{padding:7px 2px}.target{font-size:55px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="title-ribbon">عابربانک ریاضی</div><br>
+ <div class="teacher">آموزگار: فائزه مشرفی</div>
+ <div class="subtitle">بازی جذاب یادگیری ارزش مکانی اعداد | ریاضی پایه دوم</div>
+</header>
+
+<section class="panel welcome center" id="welcome">
+ <div class="hero">🏧🪙🌟</div>
+ <h2>به عابربانک ریاضی خوش آمدی!</h2>
+ <p>نامت را وارد کن، سپس با سکه‌های ۱۰۰، ۱۰ و ۱ ریالی عددهای سه‌رقمی را بساز و جایزه بگیر.</p>
+ <div class="namebox">
+  <label for="studentName">نام دانش‌آموز:</label>
+  <input id="studentName" maxlength="25" placeholder="نام خود را وارد کن">
+ </div>
+ <button class="btn primary" id="startBtn">شروع بازی 🚀</button>
+ <p class="hintline">۲۰ مرحله برای قهرمان‌های ریاضی!</p>
+</section>
+
+<section class="panel hidden" id="game">
+ <div class="topbar">
+  <span class="chip" id="level">مرحله ۱ از ۲۰</span>
+  <span class="chip">👧 <b id="playerLabel"></b></span>
+  <span class="chip">⭐ امتیاز: <b id="scoreTop">۰</b></span>
+ </div>
+ <div class="progress"><span id="bar"></span></div>
+ <div class="layout">
+  <aside class="machine">
+   <div class="machine-inner">
+    <div class="machine-head">🏧 عابربانک ریاضی</div>
+    <div class="machine-screen">
+     <small>عدد مورد نظر شما</small>
+     <div class="target" id="target">۳۲۵</div>
+     <div class="unit">ریال</div>
+    </div>
+    <div class="slot"></div>
+    <div class="bank-name">نام دانش‌آموز: <b id="bankName">دانش‌آموز</b></div>
+    <div class="machine-tip">با سکه‌های زیر عدد روی نمایشگر را بساز. می‌توانی از هر سکه چند بار استفاده کنی.</div>
+    <div class="machine-stats">
+     <div class="mstat"><b id="miniRound">۱</b><small>مرحله</small></div>
+     <div class="mstat"><b id="miniCoins">۰</b><small>سکه‌ها</small></div>
+     <div class="mstat"><b id="miniScore">۰</b><small>امتیاز</small></div>
+    </div>
+   </div>
+  </aside>
+
+  <main class="play">
+   <h3>🪙 سکه‌های خود را انتخاب کن</h3>
+   <p class="instructions">روی هر سکه بزن تا به سینی اضافه شود. تعداد سکه‌ها و مجموع ارزش آن‌ها را بررسی کن. برای کم کردن سکه، دکمه منفی را بزن.</p>
+   <div class="coin-grid">
+    <button class="coin-choice" data-value="100" aria-label="افزودن سکه ۱۰۰ ریالی">
+     <span class="coin gold"><b>۱۰۰</b><small>ریالی</small></span><strong>سکه صدتایی</strong><span class="note">افزودن سکه +</span>
+    </button>
+    <button class="coin-choice" data-value="10" aria-label="افزودن سکه ۱۰ ریالی">
+     <span class="coin silver"><b>۱۰</b><small>ریالی</small></span><strong>سکه ده‌تایی</strong><span class="note">افزودن سکه +</span>
+    </button>
+    <button class="coin-choice" data-value="1" aria-label="افزودن سکه ۱ ریالی">
+     <span class="coin copper"><b>۱</b><small>ریالی</small></span><strong>سکه یکی</strong><span class="note">افزودن سکه +</span>
+    </button>
+   </div>
+   <div class="tray-title"><span>🧺 سینی سکه‌های انتخابی</span><span class="hintline">تعداد هر سکه</span></div>
+   <div class="trays">
+    <div class="tray">
+     <div class="tray-label">💛 صدتایی‌ها</div>
+     <div class="tray-coins" id="coins100"></div>
+     <div class="tray-count" id="count100">۰ سکه</div>
+     <div class="tray-controls"><button class="tiny" data-add="100">+</button><button class="tiny minus" data-remove="100">−</button></div>
+    </div>
+    <div class="tray">
+     <div class="tray-label">🩶 ده‌تایی‌ها</div>
+     <div class="tray-coins" id="coins10"></div>
+     <div class="tray-count" id="count10">۰ سکه</div>
+     <div class="tray-controls"><button class="tiny" data-add="10">+</button><button class="tiny minus" data-remove="10">−</button></div>
+    </div>
+    <div class="tray">
+     <div class="tray-label">🟤 یکی‌ها</div>
+     <div class="tray-coins" id="coins1"></div>
+     <div class="tray-count" id="count1">۰ سکه</div>
+     <div class="tray-controls"><button class="tiny" data-add="1">+</button><button class="tiny minus" data-remove="1">−</button></div>
+    </div>
+   </div>
+   <div class="total"><span>🧮 مجموع ارزش سکه‌ها</span><strong id="total">۰ ریال</strong></div>
+   <div class="actions">
+    <button class="btn green" id="receiveBtn">دریافت پول 💰</button>
+    <button class="btn soft" id="clearBtn">پاک کردن سکه‌ها</button>
+   </div>
+   <div class="feedback" id="feedback" aria-live="polite"></div>
+   <div class="actions hidden" id="continueRow"><button class="btn primary" id="nextBtn">مرحله بعدی ←</button></div>
+  </main>
+ </div>
+</section>
+
+<section class="panel result center hidden" id="result">
+ <div class="trophy">🏆🎉</div>
+ <h2>آفرین قهرمان ریاضی!</h2>
+ <p id="resultMessage"></p>
+ <div class="result-grid">
+  <div class="result-stat"><b id="finalScore">۰</b><span>امتیاز کل</span></div>
+  <div class="result-stat"><b id="finalCorrect">۰</b><span>پاسخ درست</span></div>
+  <div class="result-stat"><b id="finalWrong">۰</b><span>تلاش نادرست</span></div>
+ </div>
+ <h3>📋 کارنامه بازی</h3>
+ <table>
+  <thead><tr><th>نام دانش‌آموز</th><th>تعداد مراحل</th><th>پاسخ صحیح</th><th>امتیاز</th></tr></thead>
+  <tbody><tr><td id="reportName"></td><td>۲۰</td><td id="reportCorrect"></td><td id="reportScore"></td></tr></tbody>
+ </table>
+ <button class="btn primary" id="againBtn">بازی دوباره 🔄</button>
+</section>
+<footer>🌼 با تلاش و تمرین، ریاضی را شیرین‌تر یاد می‌گیریم 🌼</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const values=[100,10,1], names={100:'صدتایی',10:'ده‌تایی',1:'یکی'}, colors={100:'gold',10:'silver',1:'copper'};
+const TOTAL=20;
+let student='',round=0,target=0,score=0,correct=0,wrong=0,counts={100:0,10:0,1:0},locked=false,history=[];
+
+function randomTarget(){
+ // سه‌رقمی با هر سه جایگاه ممکن؛ صفر در دهگان یا یکان هم گاهی تمرین می‌شود.
+ return Math.floor(Math.random()*900)+100;
+}
+function sumCoins(){return counts[100]*100+counts[10]*10+counts[1];}
+function coinCount(){return counts[100]+counts[10]+counts[1];}
+function updateTrays(){
+ values.forEach(v=>{
+  $('count'+v).textContent=fa(counts[v])+' سکه';
+  const box=$('coins'+v);box.innerHTML='';
+  const shown=Math.min(counts[v],18);
+  for(let i=0;i<shown;i++){
+   const coin=document.createElement('span');coin.className='mini-coin '+colors[v];coin.textContent=fa(v);box.appendChild(coin);
+  }
+  if(counts[v]>18){const more=document.createElement('small');more.textContent='+'+fa(counts[v]-18);box.appendChild(more);}
+ });
+ $('total').textContent=fa(sumCoins())+' ریال';
+ $('miniCoins').textContent=fa(coinCount());
+}
+function updateTop(){
+ $('level').textContent=`مرحله ${fa(round+1)} از ${fa(TOTAL)}`;
+ $('scoreTop').textContent=fa(score);$('miniRound').textContent=fa(round+1);$('miniScore').textContent=fa(score);
+ $('bar').style.width=(round/TOTAL*100)+'%';
+}
+function resetAttempt(){
+ counts={100:0,10:0,1:0};locked=false;updateTrays();
+ $('feedback').className='feedback';$('feedback').textContent='';
+ $('continueRow').classList.add('hidden');$('receiveBtn').disabled=false;
+}
+function begin(){
+ const name=$('studentName').value.trim();
+ if(!name){$('studentName').focus();alert('لطفاً ابتدا نام خود را وارد کن.');return;}
+ student=name;round=0;score=0;correct=0;wrong=0;history=[];
+ $('playerLabel').textContent=student;$('bankName').textContent=student;
+ $('welcome').classList.add('hidden');$('result').classList.add('hidden');$('game').classList.remove('hidden');
+ loadRound();
+}
+function loadRound(){
+ target=randomTarget();$('target').textContent=fa(target);
+ resetAttempt();updateTop();
+}
+function addCoin(v){
+ if(locked)return;
+ // جلوگیری از انتخاب بی‌نهایت و حفظ مجموع قابل مدیریت
+ if(sumCoins()+v>target){showFeedback('bad','این سکه باعث می‌شود مجموع از عدد خواسته‌شده بیشتر شود. سکه دیگری انتخاب کن.');return;}
+ counts[v]++;updateTrays();
+}
+function removeCoin(v){
+ if(locked||counts[v]===0)return;
+ counts[v]--;updateTrays();
+}
+function showFeedback(type,msg){
+ $('feedback').className='feedback '+type;$('feedback').textContent=msg;
+}
+function receive(){
+ if(locked)return;
+ const total=sumCoins();
+ if(total===target){
+  locked=true;correct++;score+=10;
+  history.push({target,coins:{...counts},total,ok:true});
+  showFeedback('good','🎉 آفرین! درست ساختی. مجموع سکه‌ها برابر عدد خواسته‌شده است. ۱۰ امتیاز گرفتی!');
+  $('receiveBtn').disabled=true;$('continueRow').classList.remove('hidden');
+  $('scoreTop').textContent=fa(score);$('miniScore').textContent=fa(score);
+ }else{
+  wrong++;history.push({target,coins:{...counts},total,ok:false});
+  if(total<target){
+   showFeedback('bad',`هنوز به عدد موردنظر نرسیده‌ای. مجموع سکه‌ها ${fa(total)} ریال است؛ ${fa(target-total)} ریال دیگر لازم داری.`);
+  }else{
+   showFeedback('bad','مجموع سکه‌ها از عدد خواسته‌شده بیشتر شده است. چند سکه را کم کن و دوباره بررسی کن.');
+  }
+ }
+}
+function nextRound(){
+ if(!locked)return;
+ round++;
+ if(round>=TOTAL){finish();return;}
+ loadRound();
+}
+function finish(){
+ $('game').classList.add('hidden');$('result').classList.remove('hidden');
+ $('bar').style.width='100%';
+ $('finalScore').textContent=fa(score);$('finalCorrect').textContent=fa(correct);$('finalWrong').textContent=fa(wrong);
+ $('resultMessage').textContent=`${student} عزیز، تو ۲۰ مرحله عابربانک ریاضی را به پایان رساندی. ${correct===20?'فوق‌العاده بود! همه مرحله‌ها را درست انجام دادی.':'آفرین به تلاش تو! با تمرین بیشتر، هر روز بهتر می‌شوی.'}`;
+ $('reportName').textContent=student;$('reportCorrect').textContent=fa(correct);$('reportScore').textContent=fa(score);
+}
+document.querySelectorAll('.coin-choice').forEach(btn=>btn.addEventListener('click',()=>addCoin(Number(btn.dataset.value))));
+document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>addCoin(Number(btn.dataset.add))));
+document.querySelectorAll('[data-remove]').forEach(btn=>btn.addEventListener('click',()=>removeCoin(Number(btn.dataset.remove))));
+$('startBtn').addEventListener('click',begin);
+$('receiveBtn').addEventListener('click',receive);
+$('clearBtn').addEventListener('click',()=>{if(!locked){counts={100:0,10:0,1:0};updateTrays();$('feedback').className='feedback';}});
+$('nextBtn').addEventListener('click',nextRound);
+$('againBtn').addEventListener('click',()=>{
+ $('result').classList.add('hidden');$('game').classList.add('hidden');$('welcome').classList.remove('hidden');$('studentName').value=student;
+});
+$('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')begin();});
+</script>
+</body>
+</html>
